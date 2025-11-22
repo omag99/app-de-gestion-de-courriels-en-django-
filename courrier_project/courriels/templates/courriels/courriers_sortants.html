@@ -1,0 +1,40 @@
+{% extends "courriels/base.html" %}
+{% block title %}Courriers Sortants{% endblock %}
+
+{% block content %}
+
+<h1 class="h3 mb-4 text-gray-800">Courriers Sortants</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Courriers sortants envoyés</h6>
+    </div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Destinataire</th>
+                    <th>Objet</th>
+                    <th>Date d'envoi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for courrier in courriers %}
+                <tr>
+                    <td>{{ courrier.id }}</td>
+                    <td>{{ courrier.destinataire }}</td>
+                    <td>{{ courrier.objet }}</td>
+                    <td>{{ courrier.date_envoi }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">Aucun courrier envoyé.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
